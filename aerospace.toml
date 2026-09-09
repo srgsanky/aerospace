@@ -288,6 +288,14 @@ run = 'layout floating'
 if.app-id = 'net.whatsapp.WhatsApp'
 run = 'layout floating'
 
+[[on-window-detected]]
+if.app-id = 'md.obsidian'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'works.earendil.storage'
+run = 'layout floating'
+
 # Ghostty uses native MacOS tabs. Aerospace does not support native tabs well, so let it float instead.
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
