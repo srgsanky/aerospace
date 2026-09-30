@@ -125,6 +125,14 @@ outer.right = 0
 #     fzf --bind 'enter:execute(bash -c "aerospace focus --window-id {1}")+abort'
 # }
 
+# Activate an app (or launch it if it isn't running).
+# Use bundle IDs so this also works when an app's display name differs (e.g. Codex/ChatGPT).
+alt-a = 'exec-and-forget open -b company.thebrowser.Browser'
+alt-c = 'exec-and-forget open -b com.google.Chrome'
+alt-s = 'exec-and-forget open -b com.tinyspeck.slackmacgap'
+alt-o = 'exec-and-forget open -b com.microsoft.Outlook'
+alt-x = 'exec-and-forget open -b com.openai.codex'
+
 # See: https://nikitabobko.github.io/AeroSpace/commands#layout
 alt-slash = 'layout tiles horizontal vertical'
 alt-comma = 'layout accordion horizontal vertical'

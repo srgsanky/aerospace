@@ -29,6 +29,7 @@ git clone https://github.com/srgsanky/aerospace ~/.config/aerospace
 | What?                                           | Keybinding                             |
 | ----------------------------------------------- | -------------------------------------- |
 | Focus **workspace**                             | `alt-1`                                |
+| Activate Arc / Chrome / Slack / Outlook / Codex  | `alt-a/c/s/o/x`                        |
 | Focus windows                                   | `alt-h/j/k/l`                          |
 | Move current window within **workspace**        | `alt-shift-h/j/k/l`.                   |
 | Move currently focused window to **workspace**  | `alt-shift-1`                          |
