@@ -514,3 +514,16 @@ run = 'move-node-to-workspace 6'
 # if.app-id = 'com.microsoft.VSCode'
 # run = 'move-node-to-workspace 5'
 # check-further-callbacks = true
+
+##################################################################
+# Use workspace 9 for Claude
+##################################################################
+
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
+run = 'move-node-to-workspace 9'
+
+# Claude Duet
+[[on-window-detected]]
+if.app-id = 'com.anthropic.aibo.macOS'
+run = 'move-node-to-workspace 9'
