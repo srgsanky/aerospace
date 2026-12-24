@@ -8,6 +8,44 @@
 brew install --cask nikitabobko/tap/aerospace
 ```
 
+## Removing sketchybar
+
+This configuration no longer uses sketchybar. The current workspace and focused app are
+shown by the AeroSpace switch tiles (`switch-tile-placement = 'workspace-top-app-on-window'`,
+visible while holding `alt-tab` via the workspace switcher). To remove sketchybar from a
+machine that still has it:
+
+1. Drop the sketchybar references from `aerospace.toml`:
+    - remove `'exec-and-forget sketchybar'` from `after-startup-command`
+    - remove the `exec-on-workspace-change` block that triggers
+      `sketchybar --trigger aerospace_workspace_change ...`
+    - set `outer.bottom = 0` (it was `20` to make room for the bar; windows now use the
+      full screen height)
+1. Stop and uninstall sketchybar (stopping the brew service is what prevents it from
+   restarting at login):
+
+    ```bash
+    brew services stop sketchybar
+    brew uninstall sketchybar
+    ```
+
+1. Optionally remove its config. The config lives in
+   <https://github.com/srgsanky/sketchybar>, so the local copy is safe to delete:
+
+    ```bash
+    rm -rf ~/.config/sketchybar
+    ```
+
+1. Reload AeroSpace:
+
+    ```bash
+    aerospace reload-config
+    ```
+
+To restore sketchybar later: `brew install FelixKratz/formulae/sketchybar`, clone the
+config back to `~/.config/sketchybar`, re-add the two config blocks above, and set
+`outer.bottom = 20` again.
+
 ## Change Apple settings for best experience
 
 ```bash
