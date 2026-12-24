@@ -1,6 +1,12 @@
 # Place a copy of this config to ~/.aerospace.toml
 # After that, you can edit ~/.aerospace.toml to your liking
 
+# Config version 2. In v1, persistent-workspaces was inferred from the workspace
+# keybindings below; in v2 the fallback is an empty array, so we list them
+# explicitly to keep the same behavior.
+config-version = 2
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "b", "z"]
+
 # It's not necessary to copy all keys to your config.
 # If the key is missing in your config, "default-config.toml" will serve as a fallback
 
@@ -56,6 +62,11 @@ accordion-padding = 50
 # Accent window dimensions as percentages of the usable monitor area
 accent-width-percent = 75
 accent-height-percent = 80
+
+# Where to show the workspace tile and the focused app tile
+# Possible values: top-center|center|bottom-center|top-left|top-row|workspace-top-app-bottom|
+#                  workspace-top-app-on-window|focused-window|none
+switch-tile-placement = 'workspace-top-app-on-window'
 
 # Possible values: tiles|accordion
 default-root-container-layout = 'accordion'
@@ -190,8 +201,9 @@ alt-shift-9 = 'move-node-to-workspace 9'
 alt-shift-b = 'move-node-to-workspace b'
 alt-shift-z = 'move-node-to-workspace z'
 
-# See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
-alt-tab = 'workspace-back-and-forth'
+# Hold alt and press tab repeatedly to go through workspaces. Release alt to switch
+# See: https://nikitabobko.github.io/AeroSpace/commands#workspace-switcher
+alt-tab = 'workspace-switcher'
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-workspace-to-monitor
 alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 ctrl-shift-tab = 'mode swap-workspace'
@@ -364,6 +376,11 @@ run = 'move-node-to-workspace 1'
 if.app-id = 'com.mitchellh.ghostty'
 run = 'move-node-to-workspace 1'
 
+# Rex: keep on workspace 1
+[[on-window-detected]]
+if.app-id = 'com.superlogical.rex'
+run = 'move-node-to-workspace 1'
+
 # zathura has NULL-APP-BUNDLE-ID as bundle Id. So, I am using the app name instead.
 [[on-window-detected]]
 if.app-name-regex-substring = 'zathura'
@@ -530,3 +547,24 @@ run = 'move-node-to-workspace 6'
 # if.app-id = 'com.microsoft.VSCode'
 # run = 'move-node-to-workspace 5'
 # check-further-callbacks = true
+
+##################################################################
+# Use workspace 9 for Claude
+##################################################################
+
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
+run = 'move-node-to-workspace 9'
+
+# Claude Duet
+[[on-window-detected]]
+if.app-id = 'com.anthropic.aibo.macOS'
+run = 'move-node-to-workspace 9'
+
+##################################################################
+# Use workspace 8 for Pi Roam
+##################################################################
+
+[[on-window-detected]]
+if.app-id = 'com.earendil.pi-roam'
+run = 'move-node-to-workspace 8'
