@@ -538,3 +538,11 @@ run = 'move-node-to-workspace 9'
 [[on-window-detected]]
 if.app-id = 'com.anthropic.aibo.macOS'
 run = 'move-node-to-workspace 9'
+
+##################################################################
+# Use workspace 8 for Pi Roam
+##################################################################
+
+[[on-window-detected]]
+if.app-id = 'com.earendil.pi-roam'
+run = 'move-node-to-workspace 8'
