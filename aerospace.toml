@@ -68,6 +68,8 @@ accent-height-percent = 80
 #                  workspace-top-app-on-window|focused-window|none
 switch-tile-placement = 'workspace-top-app-on-window'
 
+center-new-floating-windows = true
+
 # Possible values: tiles|accordion
 default-root-container-layout = 'accordion'
 
@@ -108,6 +110,9 @@ outer.right = 0
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 # 'main' binding mode must be always presented
 [mode.main.binding]
+
+# Toggle monitor-local sticky floating (does not follow focus to other monitors).
+ctrl-alt-s = 'sticky'
 
 # All possible keys:
 # - Letters.        a, b, c, ..., z
@@ -387,7 +392,7 @@ if.app-name-regex-substring = 'zathura'
 run = 'move-node-to-workspace z'
 
 ##################################################################
-# Use workspace 2 for all browsers
+# Use workspace 2 for browsers, except Arc, Brave, and Zen on workspace b
 ##################################################################
 
 # Keep the sign-in windows floating on top of current window.
@@ -409,7 +414,15 @@ if.app-id = 'ai.perplexity.comet'
 run = ['layout floating', 'move-node-to-workspace 2']
 
 [[on-window-detected]]
+if.app-id = 'company.thebrowser.Browser'
+run = 'move-node-to-workspace b'
+
+[[on-window-detected]]
 if.app-id = 'com.brave.Browser'
+run = 'move-node-to-workspace b'
+
+[[on-window-detected]]
+if.app-id = 'app.zen-browser.zen'
 run = 'move-node-to-workspace b'
 
 ##################################################################
@@ -451,10 +464,6 @@ run = ['layout floating', 'move-node-to-workspace 3']
 [[on-window-detected]]
 if.app-id = 'com.apple.FinalCut'
 run = ['layout floating', 'move-node-to-workspace 3']
-
-[[on-window-detected]]
-if.app-id = 'com.microsoft.Word'
-run = 'move-node-to-workspace 3'
 
 [[on-window-detected]]
 if.app-id = 'org.mozilla.firefox'
@@ -513,8 +522,12 @@ if.app-id = 'com.openai.codex'
 run = 'move-node-to-workspace 5'
 
 ##################################################################
-# Use workspace 6 for IDEs
+# Use workspace 6 for IDEs and Word
 ##################################################################
+
+[[on-window-detected]]
+if.app-id = 'com.microsoft.Word'
+run = 'move-node-to-workspace 6'
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'Cursor'
@@ -547,6 +560,14 @@ run = 'move-node-to-workspace 6'
 # if.app-id = 'com.microsoft.VSCode'
 # run = 'move-node-to-workspace 5'
 # check-further-callbacks = true
+
+##################################################################
+# Use workspace 7 for Excel
+##################################################################
+
+[[on-window-detected]]
+if.app-id = 'com.microsoft.Excel'
+run = 'move-node-to-workspace 7'
 
 ##################################################################
 # Use workspace 9 for Claude
